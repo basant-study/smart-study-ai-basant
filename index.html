@@ -1,320 +1,118 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Smart Study AI - Basant</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Study AI - Basant</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #1e1b2e;
+            --bg-card: #2a2640;
+            --accent-purple: #9d75f5;
+            --text-light: #f3f0ff;
+            --text-muted: #b1a8d1;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+        body { background-color: var(--bg-primary); color: var(--text-light); padding-bottom: 80px; }
+        
+        .header {
+            text-align: center;
+            padding: 25px 20px;
+            background: linear-gradient(135deg, #2a2640, #362f59);
+            border-bottom-left-radius: 25px;
+            border-bottom-right-radius: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        .header h1 { font-size: 1.5rem; color: var(--accent-purple); margin-bottom: 5px; }
+        .header p { font-size: 0.9rem; color: var(--text-muted); }
 
-<style>
-*{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#211b3d;
- color:white;
-}
-header{
- text-align:center;
- padding:22px 10px;
- background:#17132d;
- border-bottom:2px solid #a58aff;
-}
-header h1{color:#d0c1ff}
-nav{
- display:flex;
- flex-wrap:wrap;
- justify-content:center;
- gap:7px;
- padding:12px;
- background:#17132d;
-}
-button{
- background:#8063db;
- color:white;
- border:0;
- border-radius:10px;
- padding:12px;
- margin:4px;
- font-size:15px;
- cursor:pointer;
-}
-button:hover{background:#a18af0}
-main{max-width:750px;margin:auto;padding:15px}
-.card{
- background:#302850;
- padding:18px;
- margin-bottom:15px;
- border-radius:16px;
- border:1px solid #675493;
-}
-h2{color:#d1c2ff}
-input,textarea,select{
- width:100%;
- padding:13px;
- margin:8px 0;
- border-radius:9px;
- border:1px solid #9c88d0;
- background:#19152d;
- color:white;
- font-size:16px;
-}
-textarea{min-height:110px}
-.robot{text-align:center;font-size:65px}
-.hidden{display:none}
-.item{
- background:#463a69;
- padding:12px;
- border-radius:10px;
- margin-top:10px;
-}
-.small{font-size:13px;color:#d1c5e9}
-footer{text-align:center;padding:20px;color:#d0c1ff}
-</style>
+        .container { padding: 20px; max-width: 600px; margin: auto; }
+
+        .card {
+            background-color: var(--bg-card);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            border: 1px solid rgba(157, 117, 245, 0.2);
+            transition: transform 0.2s;
+        }
+        .card:hover { transform: translateY(-3px); }
+        .card h3 { color: var(--accent-purple); margin-bottom: 8px; font-size: 1.1rem; }
+        .card p { color: var(--text-muted); font-size: 0.85rem; line-height: 1.5; }
+
+        .nav-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #231f36;
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0;
+            border-top: 1px solid rgba(157, 117, 245, 0.2);
+            box-shadow: 0 -4px 10px rgba(0,0,0,0.3);
+        }
+        .nav-item {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.75rem;
+            text-align: center;
+            cursor: pointer;
+        }
+        .nav-item.active, .nav-item:hover { color: var(--accent-purple); }
+        
+        .badge {
+            background: rgba(157, 117, 245, 0.2);
+            color: var(--accent-purple);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+    </style>
 </head>
-
 <body>
 
-<header>
- <div style="font-size:40px">🤖📚</div>
- <h1>Smart Study AI</h1>
- <p>مساعدك الذكي لتنظيم المذاكرة والنجاح</p>
- <b>مساعدتك الشخصية 𝑩𝒂𝒔𝒂𝒏𝒕 💜</b>
-</header>
+    <div class="header">
+        <h1>Smart Study AI 💜 Basant</h1>
+        <p>مساعدتك الذكية لتنظيم المذاكرة والنجاح - قسم الحاسبات</p>
+    </div>
 
-<nav>
- <button onclick="show('home')">الرئيسية</button>
- <button onclick="show('assistant')">المساعد الذكي</button>
- <button onclick="show('schedule')">جدول المذاكرة</button>
- <button onclick="show('notes')">ملاحظاتي</button>
- <button onclick="show('quiz')">اختبر نفسك</button>
- <button onclick="show('settings')">الإعدادات</button>
-</nav>
+    <div class="container">
+        <div class="card">
+            <span class="badge">🤖 مساعد الذكاء الاصطناعي</span>
+            <h3>مرحباً بك يا بسنت</h3>
+            <p>جاهزة لمساعدتك في تلخيص دروس البرمجة، شرح قواعد البيانات، وصيانة الكمبيوتر بطريقة سهلة ومبسطة.</p>
+        </div>
 
-<main>
+        <div class="card" onclick="alert('خاصية تلخيص الدروس قيد التفعيل!')">
+            <span class="badge">📄 تلخيص الدروس</span>
+            <h3>تلخيص وتصوير الكتب</h3>
+            <p>ارفعي صورة الصفحة أو ملف PDF، وسيقوم التطبيق بتحويلها لملخص بسيط ومنظم.</p>
+        </div>
 
-<section id="home">
- <div class="card">
-  <h2>أهلاً بك في Smart Study AI 💜</h2>
-  <div class="robot">🤖</div>
-  <h3 style="text-align:center">أنا 𝑩𝒂𝒔𝒂𝒏𝒕</h3>
-  <p style="text-align:center">
-   أنا مساعدتك في تنظيم وقتك ومراجعة دروسك.
-  </p>
- </div>
+        <div class="card" onclick="alert('خاصية أسئلة البرمجة والشبكات قيد التفعيل!')">
+            <span class="badge">❓ سؤال وجواب</span>
+            <h3>امتحان واختبار إلكتروني</h3>
+            <p>اختبري نفسك في أسئلة البرمجة والشبكات واعرفي نقاط الضعف لمراجعتها فوراً.</p>
+        </div>
 
- <div class="card">
-  <h2>ابدأ رحلتك الدراسية 🌟</h2>
-  <button onclick="show('assistant')">اسأل المساعد</button>
-  <button onclick="show('schedule')">نظم وقتك</button>
-  <button onclick="show('notes')">اكتب ملاحظاتك</button>
- </div>
+        <div class="card" onclick="alert('جاري فتح قسم الحاسبات والشبكات!')">
+            <span class="badge">💻 تخصص حاسبات</span>
+            <h3>مساعد قسم الحاسبات الصناعية</h3>
+            <p>شرح تفصيلي للغة البرمجة، القواعد، صيانة الكمبيوتر، وقاموس المصطلحات التقنية.</p>
+        </div>
+    </div>
 
- <div class="card">
-  <h2>رسالة اليوم</h2>
-  <p>اجتهد اليوم لتفتخر بنفسك غداً ❤️</p>
- </div>
-</section>
-
-<section id="assistant" class="hidden">
- <div class="card">
-  <div class="robot">🤖</div>
-  <h2>المساعد الذكي Basant</h2>
-  <p>اكتب سؤالك أو اسم الدرس.</p>
-  <textarea id="question" placeholder="اكتب سؤالك هنا..."></textarea>
-  <button onclick="ask()">إرسال السؤال</button>
-  <div class="item">
-   <b>رد المساعد:</b>
-   <p id="answer">أهلاً بك! أنا Basant 💜</p>
-  </div>
-  <p class="small">
-   المساعد في هذه النسخة تجريبي، ويحتاج ربط خدمة ذكاء اصطناعي خارجية للإجابة عن الأسئلة التعليمية فعلياً.
-  </p>
- </div>
-</section>
-
-<section id="schedule" class="hidden">
- <div class="card">
-  <h2>📅 جدول المذاكرة</h2>
-  <input id="subject" placeholder="اسم المادة">
-  <input id="day" placeholder="اليوم">
-  <input id="time" type="time">
-  <button onclick="addTask()">إضافة مادة</button>
-  <div id="tasks"></div>
- </div>
-</section>
-
-<section id="notes" class="hidden">
- <div class="card">
-  <h2>📝 ملاحظات الطالب</h2>
-  <textarea id="note" placeholder="اكتب ملاحظاتك هنا..."></textarea>
-  <button onclick="saveNote()">حفظ الملاحظات</button>
-  <p id="saved"></p>
- </div>
-</section>
-
-<section id="quiz" class="hidden">
- <div class="card">
-  <h2>🧠 اختبر نفسك</h2>
-  <h3 id="quizQuestion"></h3>
-  <div id="answers"></div>
-  <p id="result"></p>
-  <button onclick="nextQuiz()">السؤال التالي</button>
- </div>
-</section>
-
-<section id="settings" class="hidden">
- <div class="card">
-  <h2>⚙️ إعدادات التطبيق</h2>
-  <label>اسم المساعد</label>
-  <input id="botName" value="Basant">
-
-  <label>ألوان التطبيق</label>
-  <select onchange="changeColor(this.value)">
-   <option value="#211b3d">بنفسجي</option>
-   <option value="#174c57">تركواز</option>
-   <option value="#713c55">وردي</option>
-   <option value="#283b59">أزرق</option>
-  </select>
-
-  <label>طريقة المساعدة</label>
-  <select id="voice">
-   <option value="text">الكتابة</option>
-   <option value="voice">الصوت</option>
-  </select>
-
-  <button onclick="saveSettings()">حفظ الإعدادات</button>
-  <p id="settingResult"></p>
- </div>
-</section>
-
-</main>
-
-<footer>
- Smart Study AI © 2026
- <p>Made with ❤️ by Basant</p>
-</footer>
-
-<script>
-function show(id){
- document.querySelectorAll('main section').forEach(s=>{
-  s.classList.add('hidden');
- });
- document.getElementById(id).classList.remove('hidden');
-}
-
-function ask(){
- let q=document.getElementById('question').value.trim();
- let a=document.getElementById('answer');
-
- if(!q){
-  a.innerText='اكتب سؤالك أولاً 💜';
-  return;
- }
-
- a.innerText=
- 'أهلاً بك في Smart Study AI 💜\n'+
- 'وصل سؤالك: '+q+
- '\n\nهذه نسخة تجريبية. لسه محتاجين نوصل المساعد بخدمة ذكاء اصطناعي حتى يشرح الدروس ويجيب عن الأسئلة.';
-}
-
-function addTask(){
- let subject=document.getElementById('subject').value.trim();
- let day=document.getElementById('day').value.trim();
- let time=document.getElementById('time').value;
-
- if(!subject||!day||!time){
-  alert('اكتب المادة واليوم والوقت');
-  return;
- }
-
- let task=document.createElement('div');
- task.className='item';
-
- let info=document.createElement('span');
- info.textContent=subject+' - '+day+' - '+time+' ';
-
- let del=document.createElement('button');
- del.textContent='حذف';
- del.onclick=()=>task.remove();
-
- task.append(info,del);
- document.getElementById('tasks').appendChild(task);
-
- document.getElementById('subject').value='';
- document.getElementById('day').value='';
- document.getElementById('time').value='';
-}
-
-function saveNote(){
- let note=document.getElementById('note').value;
- localStorage.setItem('basantNote',note);
- document.getElementById('saved').innerText='تم حفظ ملاحظاتك 💜';
-}
-
-document.getElementById('note').value=
-localStorage.getItem('basantNote')||'';
-
-function changeColor(color){
- document.body.style.background=color;
-}
-
-function saveSettings(){
- let name=document.getElementById('botName').value;
- localStorage.setItem('botName',name);
- localStorage.setItem('voice',document.getElementById('voice').value);
- document.getElementById('settingResult').innerText=
- 'تم حفظ الإعدادات بنجاح 💜';
-}
-
-const questions=[
- {
-  q:'ما هو الكوكب المعروف بالكوكب الأحمر؟',
-  a:['الأرض','المريخ','الزهرة'],
-  correct:1
- },
- {
-  q:'كم عدد أيام الأسبوع؟',
-  a:['خمسة','سبعة','عشرة'],
-  correct:1
- },
- {
-  q:'ما ناتج 5 × 5؟',
-  a:['20','25','30'],
-  correct:1
- }
-];
-
-let current=0;
-
-function loadQuiz(){
- let q=questions[current];
- document.getElementById('quizQuestion').innerText=q.q;
- document.getElementById('result').innerText='';
- let box=document.getElementById('answers');
- box.innerHTML='';
-
- q.a.forEach((answer,index)=>{
-  let btn=document.createElement('button');
-  btn.textContent=answer;
-  btn.onclick=()=>checkAnswer(index);
-  box.appendChild(btn);
- });
-}
-
-function checkAnswer(index){
- let q=questions[current];
- document.getElementById('result').innerText=
- index===q.correct?'إجابة صحيحة! ممتاز 👏💜':'حاول مرة أخرى 💪';
-}
-
-function nextQuiz(){
- current=(current+1)%questions.length;
- loadQuiz();
-}
-
-loadQuiz();
-</script>
+    <div class="nav-bar">
+        <div class="nav-item active">🏠 الرئيسية</div>
+        <div class="nav-item">📚 المذاكرة</div>
+        <div class="nav-item">📝 ملاحظاتي</div>
+        <div class="nav-item">⚙️ الإعدادات</div>
+    </div>
 
 </body>
 </html>
