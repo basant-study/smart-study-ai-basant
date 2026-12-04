@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Basant Study - Focus & Smart AI</title>
+    <title>Basant Study - Niyyah & AI</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg-gradient: linear-gradient(135deg, #f3e8ff 0%, #e0e7ff 50%, #fce7f3 100%);
-            --card-bg: rgba(255, 255, 255, 0.88);
+            --card-bg: rgba(255, 255, 255, 0.92);
             --primary-purple: #7c3aed;
             --soft-purple: #a78bfa;
             --soft-pink: #f472b6;
@@ -29,12 +29,12 @@
             background: var(--bg-gradient);
             color: var(--text-dark);
             min-height: 100vh;
-            padding-bottom: 90px;
+            padding-bottom: 95px;
         }
 
         /* الهيدر العلوي */
         .top-bar {
-            background: rgba(255, 255, 255, 0.85);
+            background: rgba(255, 255, 255, 0.88);
             backdrop-filter: blur(12px);
             padding: 14px 20px;
             display: flex;
@@ -109,11 +109,11 @@
             border: 2px solid rgba(255, 255, 255, 0.9);
         }
 
-        /* تصميم مؤقت التركيز الدائري المستوحى من Niyyah */
+        /* مؤقت التركيز (Niyyah Style) */
         .focus-circle-wrapper {
             position: relative;
-            width: 220px;
-            height: 220px;
+            width: 200px;
+            height: 200px;
             margin: 15px auto 20px;
             display: flex;
             align-items: center;
@@ -130,8 +130,6 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            position: relative;
-            transition: all 0.3s ease;
         }
 
         .focus-ring.running {
@@ -139,18 +137,17 @@
         }
 
         .timer-display {
-            font-size: 2.8rem;
+            font-size: 2.6rem;
             font-weight: 800;
             color: var(--text-dark);
             letter-spacing: 2px;
-            line-height: 1;
         }
 
         .timer-status {
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             color: var(--primary-purple);
             font-weight: 700;
-            margin-top: 6px;
+            margin-top: 4px;
         }
 
         .preset-pills {
@@ -177,7 +174,7 @@
             color: white;
         }
 
-        /* الأزرار */
+        /* الأزرار والحقول */
         .btn {
             background: linear-gradient(135deg, var(--primary-purple), var(--soft-pink));
             color: white;
@@ -189,47 +186,15 @@
             cursor: pointer;
             width: 100%;
             margin-top: 10px;
-            box-shadow: 0 6px 15px rgba(124, 58, 237, 0.25);
+            box-shadow: 0 6px 15px rgba(124, 58, 237,.25);
             transition: transform 0.2s;
         }
 
         .btn:active { transform: scale(0.97); }
+        .btn-row { display: flex; gap: 10px; }
+        .btn-secondary { background: #e2e8f0; color: var(--text-dark); box-shadow: none; }
 
-        .btn-row {
-            display: flex;
-            gap: 10px;
-        }
-
-        .btn-secondary {
-            background: #e2e8f0;
-            color: var(--text-dark);
-            box-shadow: none;
-        }
-
-        /* شخصيات الروبوت */
-        .avatar-duo {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 10px;
-        }
-
-        .bot-badge {
-            width: 60px;
-            height: 60px;
-            border-radius: 18px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.8rem;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
-        }
-
-        .bot-pink { background: #fce7f3; border: 2px solid #f9a8d4; }
-        .bot-blue { background: #dbeafe; border: 2px solid #93c5fd; }
-
-        textarea, input[type="text"] {
+        input[type="text"], textarea {
             width: 100%;
             padding: 13px 15px;
             border-radius: 16px;
@@ -240,9 +205,43 @@
             background: #f8fafc;
         }
 
-        textarea:focus, input[type="text"]:focus {
+        input[type="text"]:focus, textarea:focus {
             border-color: var(--soft-purple);
             background: #ffffff;
+        }
+
+        /* المهام (Niyyah Style) */
+        .task-item {
+            background: #f8fafc;
+            padding: 12px 15px;
+            border-radius: 14px;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 2px solid #e2e8f0;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .task-item.completed {
+            background: #f0fdf4;
+            border-color: #bbf7d0;
+            color: #166534;
+            text-decoration: line-through;
+        }
+
+        /* بطاقات حلول الملل */
+        .tip-card {
+            background: linear-gradient(135deg, #fdf2f8, #f5f3ff);
+            border-left: 5px solid var(--soft-pink);
+            padding: 12px 15px;
+            border-radius: 14px;
+            margin-top: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            line-height: 1.5;
         }
 
         /* الموجات الصوتية */
@@ -267,170 +266,4 @@
             animation: bounceWave 0.6s infinite alternate;
         }
 
-        .speaking .wave-bar:nth-child(2) { animation-delay: 0.1s; background: var(--soft-pink); }
-        .speaking .wave-bar:nth-child(3) { animation-delay: 0.2s; background: var(--soft-blue); }
-        .speaking .wave-bar:nth-child(4) { animation-delay: 0.3s; background: var(--soft-pink); }
-        .speaking .wave-bar:nth-child(5) { animation-delay: 0.4s; }
-
-        @keyframes bounceWave {
-            from { height: 10px; }
-            to { height: 42px; }
-        }
-
-        /* الملاحظات اللاصقة */
-        .sticky-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-            margin-top: 15px;
-        }
-
-        .sticky-note {
-            padding: 15px;
-            border-radius: 18px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-        }
-
-        .note-yellow { background: #fef08a; color: #713f12; }
-        .note-pink { background: #fbcfe8; color: #831843; }
-        .note-blue { background: #bae6fd; color: #0c4a6e; }
-        .note-green { background: #bbf7d0; color: #14532d; }
-
-        /* خيارات الامتحان */
-        .quiz-option {
-            background: #f1f5f9;
-            padding: 13px 15px;
-            border-radius: 14px;
-            margin-top: 10px;
-            cursor: pointer;
-            font-weight: 600;
-            border: 2px solid transparent;
-            transition: 0.2s;
-        }
-
-        .quiz-option:hover { border-color: var(--soft-purple); background: #f5f3ff; }
-
-        /* شريط التنقل السفلي */
-        .bottom-nav {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(12px);
-            display: flex;
-            justify-content: space-around;
-            padding: 10px 5px;
-            box-shadow: 0 -4px 20px rgba(0,0,0,0.06);
-            border-top-left-radius: 22px;
-            border-top-right-radius: 22px;
-            z-index: 100;
-        }
-
-        .nav-btn {
-            background: none;
-            border: none;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 3px;
-            color: var(--text-muted);
-            font-size: 0.72rem;
-            font-weight: 700;
-            cursor: pointer;
-            padding: 6px 10px;
-            border-radius: 14px;
-            transition: 0.2s;
-        }
-
-        .nav-btn span.icon { font-size: 1.35rem; }
-        .nav-btn.active {
-            color: var(--primary-purple);
-            background: #f3e8ff;
-        }
-    </style>
-</head>
-<body>
-
-    <div class="top-bar">
-        <div class="logo-area">
-            <div class="logo-icon">🎀🤖</div>
-            <div class="logo-text">
-                <h1>Basant Focus & AI</h1>
-                <span>تخصص الحاسبات • نية التركيز</span>
-            </div>
-        </div>
-        <span style="background: #dcfce7; color: #15803d; padding: 5px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 700;">🌿 وضع التركيز</span>
-    </div>
-
-    <div class="container">
-
-        <!-- 1. صفحة التركيز الرئيسية (Niyyah Style) -->
-        <div id="page-focus" class="page active">
-            <div class="card" style="text-align: center;">
-                <div class="avatar-duo">
-                    <div class="bot-badge bot-pink">🎀🤖</div>
-                    <div style="text-align: right;">
-                        <h3 style="color: var(--primary-purple); font-size: 1rem;">أهلاً يا بسنت! 💜</h3>
-                        <p style="font-size: 0.8rem; color: var(--text-muted);">حددي نية المذاكرة وابدئي المؤقت</p>
-                    </div>
-                </div>
-
-                <input type="text" id="studyGoal" placeholder="🎯 نية الجلسة (مثلاً: مراجعة لغة HTML)" style="text-align: center; margin-bottom: 15px;">
-
-                <div class="preset-pills">
-                    <button class="pill active" onclick="setTimer(25, this)">25 د (تركيز)</button>
-                    <button class="pill" onclick="setTimer(45, this)">45 د (عميق)</button>
-                    <button class="pill" onclick="setTimer(5, this)">5 د (راحة)</button>
-                </div>
-
-                <div class="focus-circle-wrapper">
-                    <div class="focus-ring" id="focusRing">
-                        <div class="timer-display" id="timerDisplay">25:00</div>
-                        <div class="timer-status" id="timerStatus">جاهزة للانطلاق ✨</div>
-                    </div>
-                </div>
-
-                <div class="btn-row">
-                    <button class="btn" id="startBtn" onclick="toggleTimer()">▶️ ابدأ الجلسة</button>
-                    <button class="btn btn-secondary" onclick="resetTimer()">🔄 إعادة</button>
-                </div>
-            </div>
-        </div>
-
-        <!-- 2. صفحة الروبوت المتحدث -->
-        <div id="page-voice" class="page">
-            <div class="card" style="text-align: center;">
-                <div class="bot-badge bot-blue" style="margin: 0 auto 10px;">🎧🤖</div>
-                <h2 style="color: var(--primary-purple);">صفحة الروبوت المتحدث</h2>
-                <p style="color: var(--text-muted); font-size: 0.85rem;">اكتبي أي تعريف من المنهج والروبوت هيقراهولك بصوت واضح!</p>
-
-                <div class="wave-container" id="waveBox">
-                    <div class="wave-bar"></div>
-                    <div class="wave-bar"></div>
-                    <div class="wave-bar"></div>
-                    <div class="wave-bar"></div>
-                    <div class="wave-bar"></div>
-                </div>
-
-                <textarea id="voiceText" rows="4" placeholder="اكتبي هنا النص اللي عايزة الروبوت ينطقه..."></textarea>
-                
-                <div style="margin-top: 12px; text-align: right;">
-                    <label style="font-size: 0.85rem; font-weight: 700;">سرعة الصوت: <span id="rateVal">1</span>x</label>
-                    <input type="range" id="voiceRate" min="0.5" max="1.5" step="0.1" value="1" style="width: 100%; accent-color: var(--primary-purple);" oninput="document.getElementById('rateVal').innerText = this.value">
-                </div>
-
-                <div class="btn-row">
-                    <button class="btn" onclick="speakText()">🔊 تحدث الآن</button>
-                    <button class="btn btn-secondary" onclick="stopSpeech()">⏹️ إيقاف</button>
-                </div>
-            </div>
-        </div>
-
-        <!-- 3. صفحة تلخيص الدروس -->
-        <div id="page-summary" class="page">
-            <div class="card">
-                <h2 style="color: var(--primary-purple); margin-bottom: 5px;">📚 تلخيص الدروس الذكي</h2>
-                <p style
+        .speaking .wave-
