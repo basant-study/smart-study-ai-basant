@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Basant Study - Niyyah & AI</title>
+    <title>Basant Study - Niyyah Style</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -13,7 +13,6 @@
             --soft-purple: #a78bfa;
             --soft-pink: #f472b6;
             --soft-blue: #60a5fa;
-            --sage-green: #10b981;
             --text-dark: #1e1b4b;
             --text-muted: #64748b;
         }
@@ -32,9 +31,8 @@
             padding-bottom: 95px;
         }
 
-        /* الهيدر العلوي */
         .top-bar {
-            background: rgba(255, 255, 255, 0.88);
+            background: rgba(255, 255, 255, 0.9);
             backdrop-filter: blur(12px);
             padding: 14px 20px;
             display: flex;
@@ -53,31 +51,30 @@
         }
 
         .logo-icon {
-            width: 44px;
-            height: 44px;
+            width: 42px;
+            height: 42px;
             background: linear-gradient(135deg, var(--soft-pink), var(--soft-purple));
-            border-radius: 14px;
+            border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.5rem;
+            font-size: 1.4rem;
             color: white;
             box-shadow: 0 4px 10px rgba(244, 114, 182, 0.3);
         }
 
         .logo-text h1 {
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             font-weight: 800;
             color: var(--primary-purple);
         }
 
         .logo-text span {
-            font-size: 0.75rem;
+            font-size: 0.73rem;
             color: var(--text-muted);
             display: block;
         }
 
-        /* حاوية الصفحات */
         .container {
             max-width: 550px;
             margin: 0 auto;
@@ -86,7 +83,7 @@
 
         .page {
             display: none;
-            animation: fadeIn 0.35s ease;
+            animation: fadeIn 0.3s ease;
         }
 
         .page.active {
@@ -94,11 +91,10 @@
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
+            from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* الكروت */
         .card {
             background: var(--card-bg);
             backdrop-filter: blur(10px);
@@ -109,7 +105,6 @@
             border: 2px solid rgba(255, 255, 255, 0.9);
         }
 
-        /* مؤقت التركيز (Niyyah Style) */
         .focus-circle-wrapper {
             position: relative;
             width: 200px;
@@ -174,7 +169,6 @@
             color: white;
         }
 
-        /* الأزرار والحقول */
         .btn {
             background: linear-gradient(135deg, var(--primary-purple), var(--soft-pink));
             color: white;
@@ -186,11 +180,9 @@
             cursor: pointer;
             width: 100%;
             margin-top: 10px;
-            box-shadow: 0 6px 15px rgba(124, 58, 237,.25);
-            transition: transform 0.2s;
+            box-shadow: 0 6px 15px rgba(124, 58, 237, 0.25);
         }
 
-        .btn:active { transform: scale(0.97); }
         .btn-row { display: flex; gap: 10px; }
         .btn-secondary { background: #e2e8f0; color: var(--text-dark); box-shadow: none; }
 
@@ -210,7 +202,6 @@
             background: #ffffff;
         }
 
-        /* المهام (Niyyah Style) */
         .task-item {
             background: #f8fafc;
             padding: 12px 15px;
@@ -222,7 +213,6 @@
             border: 2px solid #e2e8f0;
             font-weight: 600;
             font-size: 0.9rem;
-            cursor: pointer;
         }
 
         .task-item.completed {
@@ -232,19 +222,17 @@
             text-decoration: line-through;
         }
 
-        /* بطاقات حلول الملل */
         .tip-card {
             background: linear-gradient(135deg, #fdf2f8, #f5f3ff);
             border-left: 5px solid var(--soft-pink);
             padding: 12px 15px;
             border-radius: 14px;
             margin-top: 10px;
-            font-size: 0.85rem;
+            font-size: 0.86rem;
             font-weight: 600;
             line-height: 1.5;
         }
 
-        /* الموجات الصوتية */
         .wave-container {
             display: flex;
             justify-content: center;
@@ -266,6 +254,336 @@
             animation: bounceWave 0.6s infinite alternate;
         }
 
-        .speaking .wave-
+        .speaking .wave-bar:nth-child(2) { animation-delay: 0.1s; background: var(--soft-pink); }
+        .speaking .wave-bar:nth-child(3) { animation-delay: 0.2s; background: var(--soft-blue); }
+        .speaking .wave-bar:nth-child(4) { animation-delay: 0.3s; background: var(--soft-pink); }
+        .speaking .wave-bar:nth-child(5) { animation-delay: 0.4s; }
 
-        
+        @keyframes bounceWave {
+            from { height: 10px; }
+            to { height: 42px; }
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 5px;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.06);
+            border-top-left-radius: 22px;
+            border-top-right-radius: 22px;
+            z-index: 100;
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            color: var(--text-muted);
+            font-size: 0.72rem;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 6px 10px;
+            border-radius: 14px;
+            transition: 0.2s;
+        }
+
+        .nav-btn span.icon { font-size: 1.35rem; }
+        .nav-btn.active {
+            color: var(--primary-purple);
+            background: #f3e8ff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <div class="logo-area">
+            <div class="logo-icon">🌸</div>
+            <div class="logo-text">
+                <h1>Basant Study</h1>
+                <span>تخصص حاسبات • نية وتركيز</span>
+            </div>
+        </div>
+        <span style="background: #fce7f3; color: #db2777; padding: 5px 12px; border-radius: 20px; font-size: 0.73rem; font-weight: 700;">✨ وضع الإبداع</span>
+    </div>
+
+    <div class="container">
+
+        <!-- 1. صفحة التركيز -->
+        <div id="page-focus" class="page active">
+            <div class="card" style="text-align: center;">
+                <h3 style="color: var(--primary-purple); margin-bottom: 5px;">🌿 جلسة التركيز العميق</h3>
+                <p style="font-size: 0.83rem; color: var(--text-muted); margin-bottom: 12px;">حددي نيتك وابدئي العد التنازلي زي Niyyah</p>
+
+                <input type="text" id="studyGoal" placeholder="🎯 نية الجلسة (مثلاً: مراجعة البرمجة)" style="text-align: center; margin-bottom: 15px;">
+
+                <div class="preset-pills">
+                    <button class="pill active" onclick="setTimer(15, this)">15 د (سريعة)</button>
+                    <button class="pill" onclick="setTimer(25, this)">25 د (بومودورو)</button>
+                    <button class="pill" onclick="setTimer(45, this)">45 د (عميق)</button>
+                </div>
+
+                <div class="focus-circle-wrapper">
+                    <div class="focus-ring" id="focusRing">
+                        <div class="timer-display" id="timerDisplay">25:00</div>
+                        <div class="timer-status" id="timerStatus">جاهزة للانطلاق ✨</div>
+                    </div>
+                </div>
+
+                <div class="btn-row">
+                    <button class="btn" id="startBtn" onclick="toggleTimer()">▶️ ابدأ الجلسة</button>
+                    <button class="btn btn-secondary" onclick="resetTimer()">🔄 إعادة</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 style="color: var(--primary-purple); font-size: 0.95rem; margin-bottom: 8px;">💡 أفكار للتغلب على الملل فوراً</h3>
+                <div class="tip-card">1️⃣ ابدأ بـ 15 دقيقة فقط، اختبر نفسك ومتضغطش على نفسِك.</div>
+                <div class="tip-card">2️⃣ قسم هدفك الكبير لمهام صغيرة (درس واحد + 10 أسئلة).</div>
+                <div class="tip-card">3️⃣ ابعد الموبايل عنك تماماً وقت الجلسة عشان التركيز يعلى.</div>
+            </div>
+        </div>
+
+        <!-- 2. صفحة التخطيط -->
+        <div id="page-plan" class="page">
+            <div class="card">
+                <h2 style="color: var(--primary-purple); margin-bottom: 5px; font-size: 1.2rem;">📅 تخطيط مهام الحاسبات</h2>
+                <p style="color: var(--text-muted); font-size: 0.83rem;">نظمي مهامك واعرفي إيه اللي وراكي.</p>
+                
+                <input type="text" id="taskInput" placeholder="أضيفي مهمة جديدة...">
+                <button class="btn" onclick="addNewTask()">➕ أضيفي المهمة</button>
+
+                <div id="tasksContainer" style="margin-top: 15px;">
+                    <div class="task-item" onclick="toggleTask(this)">
+                        <span>💻 تلخيص فصل أساسيات البرمجة</span>
+                        <span>☐</span>
+                    </div>
+                    <div class="task-item" onclick="toggleTask(this)">
+                        <span>🗄️ مراجعة قواعد البيانات</span>
+                        <span>☐</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. صفحة المتحدث الصوتي -->
+        <div id="page-voice" class="page">
+            <div class="card" style="text-align: center;">
+                <div style="font-size: 2.3rem; margin-bottom: 5px;">🤖🎧</div>
+                <h2 style="color: var(--primary-purple); font-size: 1.2rem;">المتحدث الصوتي</h2>
+                <p style="color: var(--text-muted); font-size: 0.83rem;">اكتبي أي تعريف والروبوت هيقراه بصوت واضح.</p>
+
+                <div class="wave-container" id="waveBox">
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                </div>
+
+                <textarea id="voiceText" rows="4" placeholder="اكتبي هنا النص اللي عايزة الروبوت ينطقه..."></textarea>
+                
+                <div class="btn-row" style="margin-top: 12px;">
+                    <button class="btn" onclick="speakText()">🔊 تحدث الآن</button>
+                    <button class="btn btn-secondary" onclick="stopSpeech()">⏹️ إيقاف</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. صفحة التلخيص -->
+        <div id="page-summary" class="page">
+            <div class="card">
+                <h2 style="color: var(--primary-purple); margin-bottom: 5px; font-size: 1.2rem;">📚 تلخيص الدروس الذكي</h2>
+                <p style="color: var(--text-muted); font-size: 0.83rem;">الصقي نص الدرس الطويل وهنلخصهولك في نقط.</p>
+                <textarea id="lessonInput" rows="5" placeholder="الصقي فقرة من كتاب الحاسبات هنا..."></textarea>
+                <button class="btn" onclick="summarizeLesson()">✨ لخص الدرس فوراً</button>
+            </div>
+
+            <div class="card" id="summaryResult" style="display: none; background: #f5f3ff;">
+                <h3 style="color: var(--primary-purple); margin-bottom: 8px; font-size: 1rem;">📌 الملخص السريع:</h3>
+                <p id="summaryOutput" style="font-size: 0.88rem; line-height: 1.7;"></p>
+            </div>
+        </div>
+
+        <!-- 5. صفحة الامتحان -->
+        <div id="page-quiz" class="page">
+            <div class="card">
+                <span style="background: #dbeafe; color: #1d4ed8; padding: 4px 12px; border-radius: 12px; font-size: 0.73rem; font-weight: 700;">اختبر نفسك - حاسبات</span>
+                <h3 style="margin: 12px 0; color: var(--text-dark); font-size: 1.05rem;">السؤال: ما هي اللغة المُستخدمة لتصميم هيكل صفحات الويب؟</h3>
+                
+                <div style="background:#f1f5f9; padding:12px; border-radius:12px; margin-top:8px; cursor:pointer; font-weight:600;" onclick="checkAnswer(this, true)">أ) لغة HTML</div>
+                <div style="background:#f1f5f9; padding:12px; border-radius:12px; margin-top:8px; cursor:pointer; font-weight:600;" onclick="checkAnswer(this, false)">ب) برنامج Excel</div>
+                <div style="background:#f1f5f9; padding:12px; border-radius:12px; margin-top:8px; cursor:pointer; font-weight:600;" onclick="checkAnswer(this, false)">ج) لغة الصيانة</div>
+
+                <p id="quizFeedback" style="margin-top: 15px; font-weight: 700; text-align: center;"></p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="bottom-nav">
+        <button class="nav-btn active" onclick="switchPage('focus', this)">
+            <span class="icon">⏱️</span>
+            <span>التركيز</span>
+        </button>
+        <button class="nav-btn" onclick="switchPage('plan', this)">
+            <span class="icon">📅</span>
+            <span>التخطيط</span>
+        </button>
+        <button class="nav-btn" onclick="switchPage('voice', this)">
+            <span class="icon">🤖</span>
+            <span>المتحدث</span>
+        </button>
+        <button class="nav-btn" onclick="switchPage('summary', this)">
+            <span class="icon">📖</span>
+            <span>الدروس</span>
+        </button>
+        <button class="nav-btn" onclick="switchPage('quiz', this)">
+            <span class="icon">🎯</span>
+            <span>الامتحان</span>
+        </button>
+    </div>
+
+    <script>
+        function switchPage(pageId, btnElement) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page-' + pageId).classList.add('active');
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            btnElement.classList.add('active');
+        }
+
+        let defaultMinutes = 25;
+        let timeLeft = defaultMinutes * 60;
+        let timerInterval = null;
+        let isRunning = false;
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(timeLeft / 60).toString().padStart(2, '0');
+            const secs = (timeLeft % 60).toString().padStart(2, '0');
+            document.getElementById('timerDisplay').innerText = `${mins}:${secs}`;
+        }
+
+        function setTimer(minutes, pillBtn) {
+            pauseTimer();
+            defaultMinutes = minutes;
+            timeLeft = minutes * 60;
+            updateTimerDisplay();
+            document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+            pillBtn.classList.add('active');
+            document.getElementById('timerStatus').innerText = 'جاهزة للانطلاق ✨';
+        }
+
+        function toggleTimer() {
+            if (isRunning) {
+                pauseTimer();
+            } else {
+                isRunning = true;
+                document.getElementById('startBtn').innerText = '⏸️ إيقاف مؤقت';
+                document.getElementById('focusRing').classList.add('running');
+                document.getElementById('timerStatus').innerText = 'جاري التركيز... 🌿';
+                
+                timerInterval = setInterval(() => {
+                    if (timeLeft > 0) {
+                        timeLeft--;
+                        updateTimerDisplay();
+                    } else {
+                        pauseTimer();
+                        document.getElementById('timerStatus').innerText = '🎉 أحسنتِ! خلصتي الجلسة';
+                        alert('🎉 مبروك يا بسنت! أتممتِ جلسة التركيز بنجاح.');
+                    }
+                }, 1000);
+            }
+        }
+
+        function pauseTimer() {
+            isRunning = false;
+            clearInterval(timerInterval);
+            document.getElementById('startBtn').innerText = '▶️ ابدأ الجلسة';
+            document.getElementById('focusRing').classList.remove('running');
+            if (timeLeft > 0) document.getElementById('timerStatus').innerText = 'متوقف مؤقتاً';
+        }
+
+        function resetTimer() {
+            pauseTimer();
+            timeLeft = defaultMinutes * 60;
+            updateTimerDisplay();
+            document.getElementById('timerStatus').innerText = 'جاهزة للانطلاق ✨';
+        }
+
+        function addNewTask() {
+            const input = document.getElementById('taskInput');
+            if (!input.value.trim()) return;
+            const container = document.getElementById('tasksContainer');
+            const div = document.createElement('div');
+            div.className = 'task-item';
+            div.innerHTML = `<span>💻 ${input.value}</span><span>☐</span>`;
+            div.onclick = () => toggleTask(div);
+            container.prepend(div);
+            input.value = '';
+        }
+
+        function toggleTask(item) {
+            item.classList.toggle('completed');
+            const span = item.querySelectorAll('span')[1];
+            span.innerText = item.classList.contains('completed') ? '☑' : '☐';
+        }
+
+        function speakText() {
+            const text = document.getElementById('voiceText').value.trim();
+            if (!text) {
+                alert('اكتبي نص الأول عشان الروبوت يقراه!');
+                return;
+            }
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'ar-SA';
+            
+            const waveBox = document.getElementById('waveBox');
+            utterance.onstart = () => waveBox.classList.add('speaking');
+            utterance.onend = () => waveBox.classList.remove('speaking');
+            utterance.onerror = () => waveBox.classList.remove('speaking');
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function stopSpeech() {
+            window.speechSynthesis.cancel();
+            document.getElementById('waveBox').classList.remove('speaking');
+        }
+
+        function summarizeLesson() {
+            const text = document.getElementById('lessonInput').value.trim();
+            if (!text) {
+                alert('الرجاء لصق نص الدرس أولاً!');
+                return;
+            }
+            const sentences = text.split(/[.،\n]/).filter(s => s.trim().length > 10);
+            const summary = sentences.slice(0, 3).map(s => '• ' + s.trim()).join('<br>');
+            document.getElementById('summaryOutput').innerHTML = summary || '• ' + text;
+            document.getElementById('summaryResult').style.display = 'block';
+        }
+
+        function checkAnswer(element, isCorrect) {
+            const feedback = document.getElementById('quizFeedback');
+            if (isCorrect) {
+                element.style.background = '#bbf7d0';
+                feedback.style.color = '#16a34a';
+                feedback.innerText = '🎉 إجابة صحيحة يا بسنت! ممتازة جداً!';
+            } else {
+                element.style.background = '#fecaca';
+                feedback.style.color = '#dc2626';
+                feedback.innerText = '❌ إجابة خاطئة، جربي اختيار تاني!';
+            }
+        }
+    </script>
+</body>
+</html>
